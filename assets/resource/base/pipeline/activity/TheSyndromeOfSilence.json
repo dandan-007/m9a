@@ -1,6 +1,6 @@
 {
     "TheSyndromeOfSilence": {
-        // 3.2&3.3 版本局外演绎,
+        // 3.7 版本无声综合征
         "next": [
             "SOSMainMenu",
             "[JumpBack]SOSStop",
@@ -460,12 +460,12 @@
         },
         "next": [
             "FlagInSOSMainMenu",
-            "[JumpBack]SOSSummary",
             "[JumpBack]SOSGiveup",
             "[JumpBack]SOSStart",
             "[JumpBack]SOS_Skip",
             "[JumpBack]SOSConfirm",
-            "[JumpBack]SOSInformation"
+            "[JumpBack]SOSInformation",
+            "[JumpBack]SOSAbortConfirm"
         ]
     },
     "SOSInformation": {
@@ -588,6 +588,26 @@
             }
         },
         "inverse": true
+    },
+    "SOSAbortConfirm": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1060,
+                    642,
+                    80,
+                    40
+                ],
+                "expected": [
+                    "确认"
+                ],
+                "only_rec": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "SOSStart": {
         "recognition": {
@@ -997,20 +1017,23 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    609,
-                    586,
-                    65,
-                    36
+                    254,
+                    543,
+                    130,
+                    60
                 ],
                 "expected": [
-                    "确认"
+                    "选择"
                 ],
                 "only_rec": true
             }
         },
         "action": {
             "type": "Click"
-        }
+        },
+        "next": [
+            "SOSConfirm"
+        ]
     },
     "SOSNextStep": {
         "recognition": {
@@ -1396,7 +1419,10 @@
         },
         "action": {
             "type": "Click"
-        }
+        },
+        "next": [
+            "[JumpBack]SOSStop"
+        ]
     },
     "SOSSelectHarmonic": {
         "recognition": {
@@ -1807,7 +1833,9 @@
         },
         "next": [
             "SOSFlagInDice",
-            "SOSDice"
+            "SOSDice",
+            "SOSDiceSuccess",
+            "SOSDiceGiveUp"
         ]
     },
     "SOSFlagInDice": {
@@ -1827,6 +1855,47 @@
             }
         },
         "inverse": true
+    },
+    "SOSDiceSuccess": {
+        "pre_delay": 1000,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    589,
+                    110,
+                    54,
+                    29
+                ],
+                "expected": [
+                    "成功"
+                ],
+                "only_rec": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "SOSDiceGiveUp": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1075,
+                    609,
+                    83,
+                    35
+                ],
+                "expected": [
+                    "放弃"
+                ],
+                "only_rec": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
     },
     "SOSShopping": {
         "recognition": {
@@ -2057,7 +2126,7 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    575,
+                    570,
                     40,
                     195,
                     31
@@ -2070,7 +2139,14 @@
                     "斗争之路",
                     "乔治的杂志社",
                     "仪式之路",
-                    "凯旋门前"
+                    "凯旋门前",
+                    "拉斯帕伊大道",
+                    "地下墓穴",
+                    "巴黎子午线"
+                ],
+                "replace": [
+                    "立",
+                    "拉"
                 ],
                 "only_rec": true
             }
